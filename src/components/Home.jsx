@@ -387,7 +387,11 @@ const NavHashLink = ({ to, children, className, style, onClick, target, rel }) =
       const id = hash.slice(1);
       const element = document.getElementById(id);
       if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
+        if (window.lenis) {
+          window.lenis.scrollTo(element, { offset: -70 });
+        } else {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
       }
     }
     if (onClick) onClick(e);
@@ -1118,7 +1122,11 @@ const Footer = () => {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (window.lenis) {
+      window.lenis.scrollTo(0);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   const footerLinks = [

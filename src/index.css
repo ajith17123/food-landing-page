@@ -61,6 +61,12 @@ body, html {
   overflow-x: hidden;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+}
+
 #root {
   width: auto;
   max-width: 100%;
