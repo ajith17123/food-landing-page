@@ -7,9 +7,9 @@ import AOS from 'aos';
 import Home from './components/Home';
 import SmoothScroll from './components/SmoothScroll';
 
-function App () {
+function App() {
 
-  useEffect(()=> {
+  useEffect(() => {
     AOS.init({
       duration: 800,
       easing: 'ease-out-cubic',
@@ -18,9 +18,9 @@ function App () {
       offset: 60,
       delay: 0,
     });
-  }, [] );
+  }, []);
 
-  return(
+  return (
     <HashRouter>
       <SmoothScroll>
         <Routes>
